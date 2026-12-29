@@ -462,6 +462,9 @@ kr_change(u_int rtableid, struct kroute_full *kf)
 		return (kr4_change(kt, kf));
 	case AID_INET6:
 		return (kr6_change(kt, kf));
+	case AID_EVPN:
+		/* XXX ignored for now */
+		return (0);
 	default:
 		log_warnx("%s: not handled AID", __func__);
 		return (-1);
@@ -1785,6 +1788,9 @@ kroute_remove(struct ktable *kt, struct kroute_full *kf, int any)
 	case AID_INET6:
 		multipath = kroute6_remove(kt, kf, any);
 		break;
+	case AID_EVPN:
+		/* XXX ignored for now */
+		return (0);
 	default:
 		log_warnx("%s: not handled AID", __func__);
 		return (-1);
